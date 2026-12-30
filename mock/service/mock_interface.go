@@ -20,7 +20,7 @@ import (
 	gin "github.com/gin-gonic/gin"
 	xorm "github.com/go-xorm/xorm"
 	gomock "github.com/golang/mock/gomock"
-	runtime "github.com/grpc-ecosystem/grpc-gateway/runtime"
+	runtime "github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	opentracing "github.com/opentracing/opentracing-go"
 	grpc "google.golang.org/grpc"
 )
@@ -126,21 +126,6 @@ func (m *MockRedisService) Get(arg0 string) (string, error) {
 func (mr *MockRedisServiceMockRecorder) Get(arg0 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Get", reflect.TypeOf((*MockRedisService)(nil).Get), arg0)
-}
-
-// GetExpireAt mocks base method.
-func (m *MockRedisService) GetExpireAt(arg0 string) (time.Time, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetExpireAt", arg0)
-	ret0, _ := ret[0].(time.Time)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
-}
-
-// GetExpireAt indicates an expected call of GetExpireAt.
-func (mr *MockRedisServiceMockRecorder) GetExpireAt(arg0 interface{}) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetExpireAt", reflect.TypeOf((*MockRedisService)(nil).GetExpireAt), arg0)
 }
 
 // Ping mocks base method.
@@ -332,6 +317,20 @@ func (m *MockPastebinService) URLSearch(turl string) (*table.Page, error) {
 func (mr *MockPastebinServiceMockRecorder) URLSearch(turl interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "URLSearch", reflect.TypeOf((*MockPastebinService)(nil).URLSearch), turl)
+}
+
+// VerifyPassword mocks base method.
+func (m *MockPastebinService) VerifyPassword(page *table.Page, password string) bool {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "VerifyPassword", page, password)
+	ret0, _ := ret[0].(bool)
+	return ret0
+}
+
+// VerifyPassword indicates an expected call of VerifyPassword.
+func (mr *MockPastebinServiceMockRecorder) VerifyPassword(page, password interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "VerifyPassword", reflect.TypeOf((*MockPastebinService)(nil).VerifyPassword), page, password)
 }
 
 // MockBlogService is a mock of BlogService interface.

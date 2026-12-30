@@ -13,8 +13,8 @@ import (
 )
 
 var (
-	someWebSvcErr  = errors.New("some WebSvc err")
-	someGRPCSvcErr = errors.New("some GRPCSvc err")
+	errWebSvc  = errors.New("some WebSvc err")
+	errGRPCSvc = errors.New("some GRPCSvc err")
 )
 
 func getMockWebSvcRetNil(ctrl *gomock.Controller) *mock_gateway.MockWebService {
@@ -25,7 +25,7 @@ func getMockWebSvcRetNil(ctrl *gomock.Controller) *mock_gateway.MockWebService {
 
 func getMockWebSvcRetErr(ctrl *gomock.Controller) *mock_gateway.MockWebService {
 	mock := mock_gateway.NewMockWebService(ctrl)
-	mock.EXPECT().Serve().Return(someWebSvcErr)
+	mock.EXPECT().Serve().Return(errWebSvc)
 	return mock
 }
 
@@ -37,7 +37,7 @@ func getMockGRPCSvcRetNil(ctrl *gomock.Controller) *mock_gateway.MockGRPCService
 
 func getMockGRPCSvcRetErr(ctrl *gomock.Controller) *mock_gateway.MockGRPCService {
 	mock := mock_gateway.NewMockGRPCService(ctrl)
-	mock.EXPECT().Serve().Return(someGRPCSvcErr)
+	mock.EXPECT().Serve().Return(errGRPCSvc)
 	return mock
 }
 
