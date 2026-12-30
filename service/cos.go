@@ -159,7 +159,7 @@ func (cs *CosServiceImpl) CosGet(ctx context.Context, req *pb.CosGetReq) (*pb.Co
 		cs.Logger.Error("CosServiceImpl", "CosGet err", err)
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	bs, err := io.ReadAll(resp.Body)
 	if err != nil {

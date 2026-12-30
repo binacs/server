@@ -181,12 +181,12 @@ func handlerFunc(gsrv *grpc.Server, gwmux http.Handler) http.Handler {
 func tlsConfig(certPath, keyPath string) (*tls.Config, error) {
 	cert, err := os.ReadFile(certPath)
 	if err != nil {
-		return nil, fmt.Errorf("Read TLS cert file %s, err: %v", certPath, err)
+		return nil, fmt.Errorf("read TLS cert file %s, err: %v", certPath, err)
 	}
 
 	key, err := os.ReadFile(keyPath)
 	if err != nil {
-		return nil, fmt.Errorf("Read TLS key file %s, err: %v", keyPath, err)
+		return nil, fmt.Errorf("read TLS key file %s, err: %v", keyPath, err)
 	}
 
 	pair, err := tls.X509KeyPair(cert, key)

@@ -116,7 +116,7 @@ func (us *UserServiceImpl) UserAuth(ctx context.Context, req *pb.UserAuthReq) (*
 func (us *UserServiceImpl) UserRefresh(ctx context.Context, req *pb.UserRefreshReq) (*pb.UserRefreshResp, error) {
 	refresh := req.GetRefreshToken()
 	if len(refresh) == 0 {
-		return nil, fmt.Errorf("Token empty")
+		return nil, fmt.Errorf("Token empty") //nolint:staticcheck // Preserve the public UserRefresh error message.
 	}
 
 	id, err := us.RedisSvc.Get(types.RedisRefreshTokenKey(refresh))

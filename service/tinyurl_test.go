@@ -15,8 +15,8 @@ import (
 )
 
 var (
-	foobar  = "foobar"
-	someErr = errors.New("some err")
+	foobar   = "foobar"
+	errRedis = errors.New("some err")
 )
 
 func getNormalConfigWithTinyURL() *config.Config {
@@ -36,7 +36,7 @@ func getMockRedisSvcGetRetFoobar(ctrl *gomock.Controller) *mock_service.MockRedi
 
 func getMockRedisSvcGetRetErr(ctrl *gomock.Controller) *mock_service.MockRedisService {
 	mock := mock_service.NewMockRedisService(ctrl)
-	mock.EXPECT().Get(gomock.Any()).Return("", someErr)
+	mock.EXPECT().Get(gomock.Any()).Return("", errRedis)
 	return mock
 }
 
@@ -48,7 +48,7 @@ func getMockRedisSvcSetRetNil(ctrl *gomock.Controller) *mock_service.MockRedisSe
 
 func getMockRedisSvcSetRetErr(ctrl *gomock.Controller) *mock_service.MockRedisService {
 	mock := mock_service.NewMockRedisService(ctrl)
-	mock.EXPECT().Set(gomock.Any(), gomock.Any(), gomock.Any()).Return(someErr)
+	mock.EXPECT().Set(gomock.Any(), gomock.Any(), gomock.Any()).Return(errRedis)
 	return mock
 }
 
